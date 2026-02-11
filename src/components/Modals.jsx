@@ -25,12 +25,18 @@ function Modals({ member, handleClose, handleChange }) {
             </div>
           </hgroup>
           <footer style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <a href="#" style={buttonStyle} role="button"
+            <button
+              type="button"
+              style={buttonStyle}
               onClick={() => { handleChange(Number(member.id) - 1) }}
-            ><Arrow /></a>
-            <a href="#" style={buttonStyle} role="button"
+              aria-label="Previous member"
+            ><Arrow /></button>
+            <button
+              type="button"
+              style={buttonStyle}
               onClick={() => { handleChange(Number(member.id) + 1) }}
-            ><Arrow flip={true} /></a>
+              aria-label="Next member"
+            ><Arrow flip={true} /></button>
           </footer>
         </article>
       </dialog>

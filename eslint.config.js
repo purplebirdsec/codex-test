@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import reactCompiler from 'eslint-plugin-react-compiler'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'docs/assets'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -18,7 +18,7 @@ export default [
         sourceType: 'module',
       },
     },
-    settings: { react: { version: '18.3' } },
+    settings: { react: { version: '19.0' } },
     plugins: {
       react,
       'react-compiler': reactCompiler,
