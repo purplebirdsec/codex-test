@@ -4,7 +4,7 @@ function Nav({ cast, onChoice }) {
   return (
     <nav className="container">
       <ul>
-        <li><a href="#"><img style={{ height: '50px' }} src="images/logo_bug_stargazers.svg" alt="Stargazers Logo" /></a></li>
+        <li><img style={{ height: '50px' }} src="images/logo_bug_stargazers.svg" alt="Stargazers Logo" /></li>
         <li><strong>Stargazers</strong></li>
       </ul>
       <ul>
@@ -15,7 +15,7 @@ function Nav({ cast, onChoice }) {
             <ul dir="rtl">
               {cast.map(member => (
                 <li key={member.id}>
-                  <a href="#" onClick={() => { onChoice(member) }}>{member.name}</a>
+                  <button type="button" className="secondary outline" onClick={() => { onChoice(member) }}>{member.name}</button>
                 </li>
               ))}
             </ul>

@@ -9,9 +9,19 @@ function ListCast({ cast, onChoice }) {
     }}>
       {
         cast.map(member => (
-          <a onClick={() => { onChoice(member) }} key={member.id} data-tooltip={member.name}>
+          <button
+            type="button"
+            onClick={() => { onChoice(member) }}
+            key={member.id}
+            data-tooltip={member.name}
+            style={{
+              all: 'unset',
+              cursor: 'pointer'
+            }}
+            aria-label={`View details for ${member.name}`}
+          >
             <img src={`images/${member.slug}_tn.svg`} alt={member.name} />
-          </a>
+          </button>
         ))
       }
     </div>

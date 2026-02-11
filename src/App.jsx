@@ -10,17 +10,38 @@ import "./App.css";
 
 function App() {
   const name = 'Stargazers';
-  let [cast, setCast] = useState([]);
-  let [memberInfo, setMemberInfo] = useState(null);
-
-  async function fetchCast() {
-    const response = await fetch('cast.json');
-    setCast(await response.json());
-  }
+  const [cast, setCast] = useState([]);
+  const [memberInfo, setMemberInfo] = useState(null);
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
+    let ignore = false;
+
+    async function fetchCast() {
+      try {
+        const response = await fetch('cast.json');
+        if (!response.ok) {
+          throw new Error(`Could not load cast data (${response.status})`);
+        }
+
+        const data = await response.json();
+        if (!ignore) {
+          setCast(data);
+          setLoadError('');
+        }
+      } catch (error) {
+        if (!ignore) {
+          setLoadError(error instanceof Error ? error.message : 'Failed to load cast data.');
+        }
+      }
+    }
+
     fetchCast();
-  });
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   return (
     <div className="container">
@@ -30,6 +51,7 @@ function App() {
         <h1>Meet the {name}</h1>
         <p>Members of an <b>intergalactic alliance</b> paving the way for peace and benevolence among all species. They are known for their enthusiasm for science, for their love of fun, and their dedication to education.</p>
       </hgroup>
+      {loadError && <p role="alert">{loadError}</p>}
       {memberInfo &&
         <Modals
           member={memberInfo}
